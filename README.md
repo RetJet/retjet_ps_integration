@@ -60,6 +60,9 @@ The RetJet Integration module for PrestaShop 1.7+ is designed to simplify the in
 1. On the API Key Management page, click the `Integrate with RetJet` button.
 2. You will be redirected to the RetJet platform's Sales Channel creation page.
 3. The page will have some configuration data pre-filled, simplifying the setup process for your Sales Channel.
+4. Copy the API key from the module page and paste it into the RetJet form.
+
+A new key can only read the data RetJet needs: orders with their payments and statuses, customers, addresses, products, countries, currencies and configuration.
 
 ## What You Can Do with This Module
 

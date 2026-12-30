@@ -8,7 +8,7 @@
  * @author    RetJet
  * @copyright Copyright (c) RetJet
  * @license   GNU General Public License v3
- * @version   1.0.0
+ * @version   1.1.0
  * @see      https://www.retjet.com
  */
 if (!defined('_PS_VERSION_')) {
