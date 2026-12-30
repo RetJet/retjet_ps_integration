@@ -8,7 +8,7 @@
  * @author    RetJet
  * @copyright Copyright (c) RetJet
  * @license   GNU General Public License v3
- * @version   1.0.0
+ * @version   1.1.0
  * @see      https://www.retjet.com
  */
 if (!defined('_PS_VERSION_')) {
@@ -17,6 +17,18 @@ if (!defined('_PS_VERSION_')) {
 
 class Retjet_Ps_Integration extends Module
 {
+    const API_RESOURCES = [
+        'addresses',
+        'configurations',
+        'countries',
+        'currencies',
+        'customers',
+        'order_payments',
+        'order_states',
+        'orders',
+        'products',
+    ];
+
     private $rjBaseUrl = 'https://app.retjet.com';
     private $integrationBaseUri = '/panel/sales_channel/add?data=';
     private $integrationBaseUrl = '';
@@ -25,7 +37,7 @@ class Retjet_Ps_Integration extends Module
     {
         $this->name = 'retjet_ps_integration';
         $this->tab = 'administration';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->author = 'RetJet';
         $this->need_instance = 0;
 
@@ -120,7 +132,7 @@ class Retjet_Ps_Integration extends Module
             }
         }
 
-        $integrationUrl = $this->getIntegrationUrl($apiKey);
+        $integrationUrl = $this->getIntegrationUrl();
 
         $this->context->smarty->assign([
             'api_key' => $apiKey,
@@ -175,30 +187,7 @@ class Retjet_Ps_Integration extends Module
             ]);
         }
 
-        // Set permissions for all resources
-        $resources = WebserviceRequest::getResources();
-        foreach ($resources as $resource => $values) {
-            Db::getInstance()->insert('webservice_permission', [
-                'resource' => pSQL($resource),
-                'method' => 'GET',
-                'id_webservice_account' => $id_webservice_account,
-            ]);
-            Db::getInstance()->insert('webservice_permission', [
-                'resource' => pSQL($resource),
-                'method' => 'PUT',
-                'id_webservice_account' => $id_webservice_account,
-            ]);
-            Db::getInstance()->insert('webservice_permission', [
-                'resource' => pSQL($resource),
-                'method' => 'POST',
-                'id_webservice_account' => $id_webservice_account,
-            ]);
-            Db::getInstance()->insert('webservice_permission', [
-                'resource' => pSQL($resource),
-                'method' => 'DELETE',
-                'id_webservice_account' => $id_webservice_account,
-            ]);
-        }
+        WebserviceKey::setPermissionForAccount($id_webservice_account, array_fill_keys(self::API_RESOURCES, ['GET' => 'on']));
     }
 
     public function removeWebserviceKey($apiKey)
@@ -212,7 +201,7 @@ class Retjet_Ps_Integration extends Module
         }
     }
 
-    public function getIntegrationUrl($apiKey)
+    public function getIntegrationUrl()
     {
         $shopDomain = Tools::getShopDomainSsl(true, true);
         $parsedUrl = parse_url($shopDomain);
@@ -229,7 +218,6 @@ class Retjet_Ps_Integration extends Module
             'form_channel_type' => 'prestashop',
             'form_api_endpoint_url' => $shopDomain . '/api/',
             'form_api_auth_type' => 'bearer',
-            'form_api_key' => $apiKey,
         ];
 
         $json_data = json_encode($data);

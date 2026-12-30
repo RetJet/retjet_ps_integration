@@ -37,7 +37,7 @@
                 </label>
 
                 <div class="col-lg-8">
-                    <input type="text" class="form-control" value="{$api_key|escape:'htmlall':'UTF-8'}" disabled="disabled" />
+                    <input type="text" class="form-control" value="{$api_key|escape:'htmlall':'UTF-8'}" readonly="readonly" onfocus="this.select();" />
 
                     <p class="help-block">
                         {l s='API Key used for RetJet integration.' d='Modules.RetJetIntegration.Admin'}
@@ -58,7 +58,7 @@
                     </a>
 
                     <p class="help-block">
-                        {l s='Redirects to the RetJet panel and creates a Sales Channel.' d='Modules.RetJetIntegration.Admin'}
+                        {l s='Opens the RetJet panel with the shop data filled in. Copy the API key above and paste it there.' d='Modules.RetJetIntegration.Admin'}
                     </p>
                 </div>
             </div>
